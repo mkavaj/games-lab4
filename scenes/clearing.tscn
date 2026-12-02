@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/haven-sign.png" id="sign"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="move"]
 [ext_resource type="Script" path="res://scripts/play_model_clip.gd" id="animate"]
+[ext_resource type="PackedScene" path="res://assets/models/keeper/Rogue_Hooded.glb" id="rogue"]
 [ext_resource type="PackedScene" path="res://assets/models/creature/mallow.glb" id="mallow"]
 [ext_resource type="PackedScene" path="res://assets/models/patrol/Skeleton_Minion.glb" id="skeleton"]
 [ext_resource type="PackedScene" path="res://assets/models/props/grass.glb" id="grass"]
@@ -106,18 +107,6 @@ emission_enabled = true
 emission = Color(1, 0.75, 0.39, 1)
 emission_energy_multiplier = 0.38
 
-[sub_resource type="StandardMaterial3D" id="KeeperTrim"]
-albedo_color = Color(1, 0.87, 0.68, 1)
-roughness = 0.92
-
-[sub_resource type="StandardMaterial3D" id="KeeperCoat"]
-albedo_color = Color(0.34, 0.68, 0.59, 1)
-roughness = 0.92
-
-[sub_resource type="StandardMaterial3D" id="DarkFace"]
-albedo_color = Color(0.1, 0.13, 0.2, 1)
-roughness = 0.92
-
 [sub_resource type="BoxMesh" id="GroundSlab"]
 material = SubResource("ClearingSod")
 size = Vector3(32, 0.6, 27)
@@ -129,16 +118,17 @@ size = Vector3(96, 0.6, 86)
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(32, 0.6, 27)
 
-[sub_resource type="CapsuleMesh" id="PlayerCapsule"]
-material = SubResource("KeeperCoat")
-radius = 0.42
-height = 1.7
-radial_segments = 24
-rings = 8
-
 [sub_resource type="CapsuleShape3D" id="PlayerCollider"]
 radius = 0.42
-height = 1.7
+height = 1.9
+
+[sub_resource type="CylinderShape3D" id="MallowCollider"]
+radius = 0.61
+height = 1.22
+
+[sub_resource type="CapsuleShape3D" id="LookoutCollider"]
+radius = 0.46
+height = 2.18
 
 [sub_resource type="SphereMesh" id="SlateBoulder"]
 material = SubResource("Slate")
@@ -247,14 +237,6 @@ size = Vector3(1, 1, 1)
 
 [sub_resource type="BoxMesh" id="Lantern"]
 material = SubResource("LanternGlass")
-size = Vector3(1, 1, 1)
-
-[sub_resource type="BoxMesh" id="Eyes"]
-material = SubResource("DarkFace")
-size = Vector3(1, 1, 1)
-
-[sub_resource type="BoxMesh" id="CreamTrim"]
-material = SubResource("KeeperTrim")
 size = Vector3(1, 1, 1)
 
 [sub_resource type="BoxMesh" id="RedLantern"]
@@ -1930,7 +1912,7 @@ light_energy = 1.45
 omni_range = 4.15
 omni_attenuation = 1.5
 
-[node name="Mallow" type="Node3D" parent="MallowHideout"]
+[node name="Mallow" type="StaticBody3D" parent="MallowHideout"]
 position = Vector3(0, 0, 0)
 rotation = Vector3(0, 3.1416, 0)
 script = ExtResource("animate")
@@ -1938,6 +1920,10 @@ clip = &"Idle"
 
 [node name="Model" instance=ExtResource("mallow") parent="MallowHideout/Mallow"]
 scale = Vector3(1.34, 1.34, 1.34)
+
+[node name="Collision" type="CollisionShape3D" parent="MallowHideout/Mallow"]
+shape = SubResource("MallowCollider")
+position = Vector3(0, 0.61, 0)
 
 [node name="Discovery" type="Area3D" parent="MallowHideout"]
 collision_layer = 0
@@ -1948,7 +1934,7 @@ monitorable = false
 shape = SubResource("MallowDiscovery")
 position = Vector3(0, 0.55, 0)
 
-[node name="Lookout" type="Node3D" parent="."]
+[node name="Lookout" type="StaticBody3D" parent="."]
 position = Vector3(6.59, 0, -1.14)
 rotation = Vector3(0, -0.48869, 0)
 script = ExtResource("animate")
@@ -1956,6 +1942,10 @@ clip = &"Idle_B"
 
 [node name="Model" instance=ExtResource("skeleton") parent="Lookout"]
 scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="Collision" type="CollisionShape3D" parent="Lookout"]
+shape = SubResource("LookoutCollider")
+position = Vector3(0, 1.09, 0)
 
 [node name="WatchLantern" type="Node3D" parent="Lookout"]
 position = Vector3(1.04, 0, 0.13)
@@ -5064,31 +5054,17 @@ scale = Vector3(0.025044, 0.025044, 0.025044)
 cast_shadow = 0
 
 [node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(0, 0, 6.2)
+position = Vector3(0, 0, 4.8)
 script = ExtResource("move")
 
 [node name="CapsuleCollision" type="CollisionShape3D" parent="Player"]
 shape = SubResource("PlayerCollider")
-position = Vector3(0, 0.85, 0)
+position = Vector3(0, 0.95, 0)
 
-[node name="Capsule" type="MeshInstance3D" parent="Player"]
-mesh = SubResource("PlayerCapsule")
-position = Vector3(0, 0.85, 0)
+[node name="Visual" type="Node3D" parent="Player"]
 
-[node name="EyeLeft" type="MeshInstance3D" parent="Player/Capsule"]
-mesh = SubResource("Eyes")
-position = Vector3(-0.113, 0.99, 0.401)
-scale = Vector3(0.065, 0.082, 0.041)
-
-[node name="EyeRight" type="MeshInstance3D" parent="Player/Capsule"]
-mesh = SubResource("Eyes")
-position = Vector3(0.113, 0.99, 0.401)
-scale = Vector3(0.065, 0.082, 0.041)
-
-[node name="Belt" type="MeshInstance3D" parent="Player/Capsule"]
-mesh = SubResource("CreamTrim")
-position = Vector3(0, 0.59, -0.378)
-scale = Vector3(0.245, 0.11, 0.064)
+[node name="Rogue" instance=ExtResource("rogue") parent="Player/Visual"]
+scale = Vector3(0.85, 0.85, 0.85)
 
 [node name="CameraRig" type="Node3D" parent="Player"]
 

@@ -14,13 +14,13 @@ Explore a woodland clearing at dusk and find Mallow, a little mushroom monster h
 | Space | Jump |
 | R | Return to the sanctuary gate |
 
-The controllable character is a capsule with a matching collider. The fixed-angle camera follows the player on a child rig and keeps its height during jumps. Crates, boulders, fences, and trees have static collisions. A procedural dusk sky, directional moonlight, and local lantern lights set the scene. Approach Mallow to finish the exploration objective. The skeleton is an idle lookout for this lab. Escorting and enemy patrol AI belong to later labs.
+The hooded keeper uses a capsule collider and switches between idle, walk, run, and jump animations as you play. The fixed-angle camera follows the player on a child rig and keeps its height during jumps. Crates, boulders, fences, trees, the skeleton lookout, and Mallow have solid colliders. A procedural dusk sky, directional moonlight, and local lantern lights set the scene. Approach Mallow to finish the exploration objective. The skeleton is an idle lookout for this lab. Escorting and enemy patrol AI belong to later labs.
 
 ## Lab asset inventory
 
 | Resource | Project path | Animations verified in Godot | Source |
 | --- | --- | --- | --- |
-| Hooded Rogue · future player | `assets/models/keeper/Rogue_Hooded.glb` | `Idle`, `Walking_A`, `Running_A`, `Jump_Full_Short` | [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47) · CC0 |
+| Hooded Rogue · player | `assets/models/keeper/Rogue_Hooded.glb` | `Idle`, `Walking_A`, `Running_A`, `Jump_Full_Short` | [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47) · CC0 |
 | Skeleton Minion · enemy | `assets/models/patrol/Skeleton_Minion.glb` | `Idle_B`, `Walking_A`, `Taunt` | [KayKit Skeletons](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54) · CC0 |
 | Mallow · rescue creature | `assets/models/creature/mallow.glb` | `Idle`, `Hop` | Original rigged model made for this project |
 | Grass, short grass, brick, and shared color map | `assets/models/props/` | Static models | [Kenney 3D Platformer starter kit](https://github.com/KenneyNL/Starter-Kit-3D-Platformer/tree/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0) · MIT |
